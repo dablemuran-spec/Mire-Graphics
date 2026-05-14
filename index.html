@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mire Graphics | Premium Design & Web Development</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Lato:wght@400;700&family=Open+Sans:wght@300&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo-container">
+                <img src="images/logo-primary.png" alt="Mire Graphics Logo" class="logo-img">
+                <span class="logo-text">Mire Graphics</span>
+            </div>
+            <ul>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#portfolio">Portfolio</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="hero">
+            <div class="container">
+                <h1 id="hero-title">Elevating Your Brand Identity</h1>
+                <p id="hero-description">We craft premium flyers, logos, and websites for ambitious startups and small businesses. Professional design that makes a lasting impression.</p>
+                <a href="#contact" class="btn">Get a Quote</a>
+            </div>
+        </section>
+
+        <section id="services">
+            <div class="container">
+                <h2>Our Services</h2>
+                <div class="services-grid" id="services-container">
+                    <div class="service-card">
+                        <div class="icon">🎨</div>
+                        <h3>Custom Logos</h3>
+                        <p>Memorable and timeless brand identities that capture your essence and speak to your audience.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="icon">📄</div>
+                        <h3>Premium Flyers</h3>
+                        <p>High-impact promotional materials designed to grab attention and drive engagement for your events.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="icon">💻</div>
+                        <h3>Modern Websites</h3>
+                        <p>High-performance, responsive websites that convert visitors into customers with seamless user experiences.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="portfolio">
+            <div class="container">
+                <h2>Our Portfolio</h2>
+                <p style="text-align: center; margin-bottom: 2rem; color: var(--secondary-color);">Showcasing our latest work in design and development.</p>
+                <div class="portfolio-grid">
+                    <div class="portfolio-item">
+                        <img src="images/portfolio/ecoflow-logo.png" alt="EcoFlow Logo">
+                        <div class="portfolio-overlay">
+                            <h4>EcoFlow</h4>
+                            <p>Brand Identity for a Renewable Energy Startup.</p>
+                        </div>
+                    </div>
+                    <div class="portfolio-item">
+                        <img src="images/portfolio/the-daily-grind-flyer.png" alt="The Daily Grind Flyer">
+                        <div class="portfolio-overlay">
+                            <h4>The Daily Grind</h4>
+                            <p>Promotional Flyer for an Artisan Coffee Shop.</p>
+                        </div>
+                    </div>
+                    <div class="portfolio-item">
+                        <img src="images/portfolio/azure-stay-brand-board.png" alt="Azure Stay Brand Board">
+                        <div class="portfolio-overlay">
+                            <h4>Azure Stay</h4>
+                            <p>Comprehensive Brand Board for a Boutique Hotel.</p>
+                        </div>
+                    </div>
+                    <!-- Placeholder for future projects -->
+                    <div class="portfolio-item" style="background: #f1f5f9; display: flex; align-items: center; justify-content: center; border: 2px dashed var(--accent-color);">
+                        <p style="color: var(--accent-color); font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">Your Project Here</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <div class="container">
+                <h2>Let's Build Something Together</h2>
+                <form id="contact-form">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" required placeholder="Enter your name">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" required placeholder="Enter your email">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Project Details</label>
+                        <textarea id="message" name="message" required placeholder="Tell us about your project..."></textarea>
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%;">Send Inquiry</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 MIRE GRAPHICS. ALL RIGHTS RESERVED.</p>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

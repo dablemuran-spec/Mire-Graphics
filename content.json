@@ -1,0 +1,23 @@
+{
+    "hero": {
+        "title": "Elevating Your Brand Identity",
+        "description": "We craft premium flyers, logos, and websites for ambitious startups and small businesses. Professional design that makes a lasting impression."
+    },
+    "services": [
+        {
+            "icon": "🎨",
+            "title": "Custom Logos",
+            "description": "Memorable and timeless brand identities that capture your essence and speak to your audience."
+        },
+        {
+            "icon": "📄",
+            "title": "Premium Flyers",
+            "description": "High-impact promotional materials designed to grab attention and drive engagement for your events."
+        },
+        {
+            "icon": "💻",
+            "title": "Modern Websites",
+            "description": "High-performance, responsive websites that convert visitors into customers with seamless user experiences."
+        }
+    ]
+}
