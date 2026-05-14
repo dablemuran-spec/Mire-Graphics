@@ -1,43 +1,54 @@
 const express = require('express');
 const bodyParser = require('body-parser');
-const { execSync } = require('child_process');
+const { createClient } = require('@libsql/client');
 const path = require('path');
 
 const app = express();
-const PORT = 8000;
+const PORT = process.env.PORT || 8000;
 const ADMIN_PASSWORD = 'mire2024';
+
+// Database configuration
+const DB_URL = process.env.TEAM_DB_URL || 'libsql://agent-team-51d61c8b-cto.aws-us-west-2.turso.io';
+const DB_AUTH_TOKEN = process.env.TEAM_DB_AUTH_TOKEN || 'eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJhIjoicnciLCJpYXQiOjE3Nzg3NjgzNzQsImlkIjoiMDE5ZTI2ZGItNjYwMS03NDgzLWIzMTUtY2YxMzdhYjcwYjYyIiwicmlkIjoiNjk4ZDQ1N2ItMTExMC00ZThkLTkyOWUtNmQzNDViN2ExZjQ5In0.JiAvHU0SB_XNfPErXJbXWWMiWzvYkA99GLkGMXj8ZcwldvdlGome8Ld-DJWN2mEGLIb6WE3Xo7RGio49_trBDg';
+
+const client = createClient({
+    url: DB_URL,
+    authToken: DB_AUTH_TOKEN,
+});
 
 app.use(bodyParser.json());
 app.use(express.static(__dirname));
 
-// Helper to interact with team-db
-function getWebContent() {
+// Helper to interact with Turso
+async function getWebContent() {
     try {
-        const output = execSync(`team-db "SELECT content FROM web_content WHERE id = 'landing_page'"`).toString();
-        const data = JSON.parse(output);
-        if (data && data.length > 0) {
-            return JSON.parse(data[0].content);
+        const rs = await client.execute("SELECT content FROM web_content WHERE id = 'landing_page'");
+        if (rs.rows && rs.rows.length > 0) {
+            return JSON.parse(rs.rows[0].content);
         }
     } catch (err) {
-        console.error('Error reading from team-db:', err);
+        console.error('Error reading from Turso:', err);
     }
     return null;
 }
 
-function updateWebContent(content) {
+async function updateWebContent(content) {
     try {
-        const contentStr = JSON.stringify(content).replace(/'/g, "''"); // Escape single quotes for SQL
-        execSync(`team-db "INSERT OR REPLACE INTO web_content (id, content) VALUES ('landing_page', '${contentStr}')"`);
+        const contentStr = JSON.stringify(content);
+        await client.execute({
+            sql: "INSERT OR REPLACE INTO web_content (id, content) VALUES ('landing_page', ?)",
+            args: [contentStr]
+        });
         return true;
     } catch (err) {
-        console.error('Error writing to team-db:', err);
+        console.error('Error writing to Turso:', err);
         return false;
     }
 }
 
 // API to get content
-app.get('/api/content', (req, res) => {
-    const content = getWebContent();
+app.get('/api/content', async (req, res) => {
+    const content = await getWebContent();
     if (content) {
         res.json(content);
     } else {
@@ -46,14 +57,14 @@ app.get('/api/content', (req, res) => {
 });
 
 // API to update content (password protected)
-app.post('/api/content', (req, res) => {
+app.post('/api/content', async (req, res) => {
     const { password, content } = req.body;
 
     if (password !== ADMIN_PASSWORD) {
         return res.status(401).send('Unauthorized');
     }
 
-    if (updateWebContent(content)) {
+    if (await updateWebContent(content)) {
         res.send('Content updated successfully');
     } else {
         res.status(500).send('Error writing content to database');
