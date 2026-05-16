@@ -47,13 +47,28 @@ document.addEventListener('DOMContentLoaded', () => {
         contactForm.addEventListener('submit', (e) => {
             e.preventDefault();
             
-            // In a real app, you would send this data to a server
             const formData = new FormData(contactForm);
             const data = Object.fromEntries(formData.entries());
             
-            console.log('Form submitted:', data);
-            alert('Thank you for your message! We will get back to you soon.');
-            contactForm.reset();
+            fetch('/api/inquiry', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(data)
+            })
+            .then(response => {
+                if (response.ok) {
+                    alert('Thank you for your message! We will get back to you soon.');
+                    contactForm.reset();
+                } else {
+                    alert('Error sending message. Please try again later.');
+                }
+            })
+            .catch(err => {
+                console.error('Error submitting inquiry:', err);
+                alert('Error sending message. Please try again later.');
+            });
         });
     }
 });

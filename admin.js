@@ -10,6 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (authToken) {
         loginOverlay.style.display = 'none';
         loadContent();
+        loadInquiries(); // Load in background or wait for tab click? Let's load it.
     }
 
     loginBtn.addEventListener('click', () => {
@@ -21,6 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
             authToken = password;
             loginOverlay.style.display = 'none';
             loadContent();
+            loadInquiries();
         } else {
             alert('Incorrect password');
         }
@@ -31,6 +33,60 @@ document.addEventListener('DOMContentLoaded', () => {
         localStorage.removeItem('mire_admin_token');
         window.location.reload();
     });
+
+    window.showTab = function(tabId) {
+        document.querySelectorAll('.tab-content').forEach(tab => {
+            tab.classList.remove('active');
+        });
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.classList.remove('active');
+        });
+        
+        document.getElementById(tabId).classList.add('active');
+        
+        const btns = document.querySelectorAll('.tab-btn');
+        if (tabId === 'content-tab') {
+            btns[0].classList.add('active');
+        } else if (tabId === 'inquiries-tab') {
+            btns[1].classList.add('active');
+            loadInquiries();
+        }
+    };
+
+    function loadInquiries() {
+        const container = document.getElementById('inquiries-container');
+        if (!container) return;
+        
+        fetch(`/api/inquiries?password=${authToken}`)
+            .then(res => {
+                if (!res.ok) throw new Error('Unauthorized or server error');
+                return res.json();
+            })
+            .then(inquiries => {
+                if (inquiries.length === 0) {
+                    container.innerHTML = '<p>No inquiries yet.</p>';
+                    return;
+                }
+                
+                container.innerHTML = '';
+                inquiries.forEach(inq => {
+                    const card = document.createElement('div');
+                    card.className = 'inquiry-card';
+                    card.innerHTML = `
+                        <div class="inquiry-header">
+                            <strong>${inq.name} (${inq.email})</strong>
+                            <span>${new Date(inq.timestamp).toLocaleString()}</span>
+                        </div>
+                        <div class="inquiry-body">${inq.message}</div>
+                    `;
+                    container.appendChild(card);
+                });
+            })
+            .catch(err => {
+                console.error('Error loading inquiries:', err);
+                container.innerHTML = `<p style="color: red;">Error: ${err.message}</p>`;
+            });
+    }
 
     function loadContent() {
         fetch('/api/content')

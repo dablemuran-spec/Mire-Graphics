@@ -71,6 +71,39 @@ app.post('/api/content', async (req, res) => {
     }
 });
 
+// API to save inquiry
+app.post('/api/inquiry', async (req, res) => {
+    const { name, email, message } = req.body;
+    if (!name || !email || !message) {
+        return res.status(400).send('Missing required fields');
+    }
+    try {
+        await client.execute({
+            sql: "INSERT INTO web_inquiries (name, email, message) VALUES (?, ?, ?)",
+            args: [name, email, message]
+        });
+        res.send('Inquiry sent successfully');
+    } catch (err) {
+        console.error('Error saving inquiry:', err);
+        res.status(500).send('Error saving inquiry');
+    }
+});
+
+// API to get inquiries (protected)
+app.get('/api/inquiries', async (req, res) => {
+    const { password } = req.query;
+    if (password !== ADMIN_PASSWORD) {
+        return res.status(401).send('Unauthorized');
+    }
+    try {
+        const rs = await client.execute("SELECT * FROM web_inquiries ORDER BY timestamp DESC");
+        res.json(rs.rows);
+    } catch (err) {
+        console.error('Error fetching inquiries:', err);
+        res.status(500).send('Error fetching inquiries');
+    }
+});
+
 app.listen(PORT, '0.0.0.0', () => {
     console.log(`Server running at http://0.0.0.0:${PORT}`);
 });
