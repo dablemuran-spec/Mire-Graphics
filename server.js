@@ -2,6 +2,7 @@ const express = require('express');
 const bodyParser = require('body-parser');
 const { createClient } = require('@libsql/client');
 const path = require('path');
+const { sendEmail } = require('./emailService');
 
 const app = express();
 const PORT = process.env.PORT || 8000;
@@ -101,6 +102,30 @@ app.get('/api/inquiries', async (req, res) => {
     } catch (err) {
         console.error('Error fetching inquiries:', err);
         res.status(500).send('Error fetching inquiries');
+    }
+});
+
+// API to reply to inquiry
+app.post('/api/reply', async (req, res) => {
+    const { password, to, subject, message } = req.body;
+    if (password !== ADMIN_PASSWORD) {
+        return res.status(401).send('Unauthorized');
+    }
+    if (!to || !subject || !message) {
+        return res.status(400).send('Missing required fields');
+    }
+
+    try {
+        await sendEmail({
+            to,
+            subject,
+            text: message,
+            html: message.replace(/\n/g, '<br>') // Simple conversion
+        });
+        res.send('Reply sent successfully');
+    } catch (err) {
+        console.error('Error sending reply:', err);
+        res.status(500).send('Error sending reply');
     }
 });
 

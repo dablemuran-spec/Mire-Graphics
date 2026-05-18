@@ -96,6 +96,44 @@
         }
         .inquiry-body {
             white-space: pre-wrap;
+            margin-bottom: 10px;
+        }
+        .reply-btn {
+            background: var(--primary-color);
+            color: #fff;
+            border: none;
+            padding: 5px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8em;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-content {
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 600px;
+        }
+        .modal-header {
+            margin-bottom: 20px;
+        }
+        .modal-footer {
+            margin-top: 20px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
         }
     </style>
 </head>
@@ -169,6 +207,32 @@
             <p>&copy; 2024 MIRE GRAPHICS. ADMIN PORTAL.</p>
         </div>
     </footer>
+
+    <div id="reply-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Reply to Client</h3>
+            </div>
+            <div class="admin-form">
+                <div class="form-group">
+                    <label>To:</label>
+                    <input type="text" id="reply-to" disabled>
+                </div>
+                <div class="form-group">
+                    <label>Subject:</label>
+                    <input type="text" id="reply-subject">
+                </div>
+                <div class="form-group">
+                    <label>Message:</label>
+                    <textarea id="reply-message" style="height: 150px;"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="close-modal-btn" class="btn secondary">Cancel</button>
+                <button id="send-reply-btn" class="btn">Send Reply</button>
+            </div>
+        </div>
+    </div>
 
     <script src="admin.js"></script>
 </body>

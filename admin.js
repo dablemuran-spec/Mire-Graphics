@@ -78,14 +78,76 @@ document.addEventListener('DOMContentLoaded', () => {
                             <span>${new Date(inq.timestamp).toLocaleString()}</span>
                         </div>
                         <div class="inquiry-body">${inq.message}</div>
+                        <div style="text-align: right;">
+                            <button class="reply-btn" data-email="${inq.email}" data-name="${inq.name}">Reply</button>
+                        </div>
                     `;
                     container.appendChild(card);
+                });
+
+                // Add event listeners to reply buttons
+                document.querySelectorAll('.reply-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const email = btn.getAttribute('data-email');
+                        const name = btn.getAttribute('data-name');
+                        openReplyModal(email, name);
+                    });
                 });
             })
             .catch(err => {
                 console.error('Error loading inquiries:', err);
                 container.innerHTML = `<p style="color: red;">Error: ${err.message}</p>`;
             });
+    }
+
+    const modal = document.getElementById('reply-modal');
+    const closeBtn = document.getElementById('close-modal-btn');
+    const sendBtn = document.getElementById('send-reply-btn');
+
+    function openReplyModal(email, name) {
+        document.getElementById('reply-to').value = email;
+        document.getElementById('reply-subject').value = `Re: Inquiry from ${name} | Mire Graphics`;
+        document.getElementById('reply-message').value = `Hi ${name},\n\nThank you for reaching out to Mire Graphics.\n\n[Your message here]\n\nBest regards,\nMire Graphics Team`;
+        modal.style.display = 'flex';
+    }
+
+    if (closeBtn) {
+        closeBtn.onclick = () => modal.style.display = 'none';
+    }
+    window.onclick = (e) => { if (e.target == modal) modal.style.display = 'none'; };
+
+    if (sendBtn) {
+        sendBtn.onclick = () => {
+            const to = document.getElementById('reply-to').value;
+            const subject = document.getElementById('reply-subject').value;
+            const message = document.getElementById('reply-message').value;
+
+            sendBtn.disabled = true;
+            sendBtn.innerText = 'Sending...';
+
+            fetch('/api/reply', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    password: authToken,
+                    to,
+                    subject,
+                    message
+                })
+            })
+            .then(res => {
+                if (res.ok) {
+                    alert('Reply sent successfully!');
+                    modal.style.display = 'none';
+                } else {
+                    alert('Failed to send reply. Check server logs.');
+                }
+            })
+            .finally(() => {
+                sendBtn.disabled = false;
+                sendBtn.innerText = 'Send Reply';
+            });
+        };
     }
 
     function loadContent() {
