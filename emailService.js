@@ -25,17 +25,15 @@ if (gmailClientId && gmailClientSecret && gmailRefreshToken) {
 } else if (gmailAppPassword) {
     // App Password Configuration
     transporter = nodemailer.createTransport({
-        host: 'smtp.gmail.com',
-        port: 465,
-        secure: true, // use SSL
+        service: 'gmail',
         auth: {
             user: emailUser,
             pass: gmailAppPassword,
         },
-        // Force IPv4 if needed by setting family to 4
-        // tls: { family: 4 } is not standard but some versions use it
+        logger: true,
+        debug: true
     });
-    console.log('Email Service initialized with App Password (Direct SMTP)');
+    console.log('Email Service initialized with App Password (Service: Gmail with Debug)');
 } else {
     // Mock or Log-only Transporter for development
     transporter = {
