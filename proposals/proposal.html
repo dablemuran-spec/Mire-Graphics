@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Awal Restaurent | Website & Branding Proposal</title>
+    <style>
+        :root {
+            --primary-color: #e67e22;
+            --secondary-color: #2c3e50;
+            --text-color: #333;
+            --bg-color: #f4f7f6;
+            --white: #ffffff;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            background: var(--white);
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-radius: 8px;
+        }
+        header {
+            text-align: center;
+            border-bottom: 2px solid var(--primary-color);
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+        }
+        h1 { color: var(--secondary-color); margin-bottom: 10px; }
+        h2 { color: var(--primary-color); border-left: 5px solid var(--primary-color); padding-left: 15px; margin-top: 40px; }
+        h3 { color: var(--secondary-color); }
+        .summary { font-style: italic; font-size: 1.1em; color: #555; }
+        .mockup-img {
+            width: 100%;
+            height: auto;
+            border-radius: 5px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            margin: 20px 0;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            align-items: center;
+        }
+        .tech-stack {
+            background: #eee;
+            padding: 20px;
+            border-radius: 5px;
+        }
+        .timeline ul { list-style: none; padding: 0; }
+        .timeline li { margin-bottom: 10px; padding-left: 20px; position: relative; }
+        .timeline li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+        footer {
+            margin-top: 50px;
+            text-align: center;
+            font-size: 0.9em;
+            color: #888;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Awal Restaurent</h1>
+            <p class="summary">Comprehensive Website & Digital Branding Proposal</p>
+        </header>
+
+        <section id="executive-summary">
+            <h2>1. Executive Summary</h2>
+            <p>Awal Restaurent is looking to establish a robust digital presence. We propose a custom-designed website featuring high-performance online ordering, secure payment processing, and seamless delivery integration. This solution is designed to scale your business while providing a premium experience for your customers.</p>
+        </section>
+
+        <section id="visual-identity">
+            <h2>2. Visual Branding & Identity</h2>
+            <p>Our Graphic Designer has crafted a modern, appetizing brand concept for Awal Restaurent. The color palette and typography are chosen to evoke quality, freshness, and professionalism.</p>
+            
+            <h3>Logo Concept</h3>
+            <img src="images/awal-logo-concept.png" alt="Awal Logo Concept" class="mockup-img">
+            
+            <h3>Brand Board</h3>
+            <img src="images/awal-brand-board.png" alt="Awal Brand Board" class="mockup-img">
+        </section>
+
+        <section id="technical-solutions">
+            <h2>3. Technical Solutions</h2>
+            
+            <h3>3.1 Online Ordering System</h3>
+            <p>A custom-built React.js menu and cart system. This ensures a fast, mobile-first experience without the high commissions charged by third-party aggregators.</p>
+            
+            <h3>3.2 Secure Payments</h3>
+            <p>Full integration with <strong>Stripe</strong>, supporting major credit cards, Apple Pay, and Google Pay. Payments are processed securely and deposited directly to your business account.</p>
+            
+            <h3>3.3 Delivery Integration</h3>
+            <p>We propose utilizing the <strong>DoorDash Drive API</strong>. This allows you to manage deliveries through your own website while leveraging DoorDash's professional courier network for fulfillment.</p>
+        </section>
+
+        <section id="website-mockup">
+            <h2>4. Website Mockup</h2>
+            <p>Below is a preview of the proposed homepage design, integrating the new visual identity with a user-friendly ordering interface.</p>
+            <img src="images/awal-homepage-mockup.png" alt="Awal Homepage Mockup" class="mockup-img">
+        </section>
+
+        <section id="technology-stack">
+            <h2>5. Technology Stack</h2>
+            <div class="tech-stack">
+                <ul>
+                    <li><strong>Frontend:</strong> React.js + Tailwind CSS</li>
+                    <li><strong>Backend:</strong> Node.js (Express)</li>
+                    <li><strong>Database:</strong> Turso (Distributed SQLite)</li>
+                    <li><strong>Hosting:</strong> Railway (Cloud Infrastructure)</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="timeline">
+            <h2>6. Estimated Timeline</h2>
+            <ul class="timeline">
+                <li><strong>Week 1-2:</strong> Final Design Approval & Architecture</li>
+                <li><strong>Week 3-5:</strong> Core Development (Menu, Cart, Backend)</li>
+                <li><strong>Week 6-7:</strong> Payment & Delivery API Integration</li>
+                <li><strong>Week 8:</strong> QA, Staff Training & Launch</li>
+            </ul>
+        </section>
+
+        <footer>
+            <p>Prepared by Mire Graphics Web Development Team &bull; May 16, 2026</p>
+        </footer>
+    </div>
+</body>
+</html>
